@@ -1,635 +1,2243 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="forest">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Yifang Wang</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yifang Wang — AI Researcher</title>
+  <meta name="description" content="Yifang Wang — AI Researcher working on Large Language Models, Embodied AI, and Computer Vision." />
+  <meta property="og:title" content="Yifang Wang — AI Researcher" />
+  <meta property="og:description" content="Large Language Models · Embodied AI · Computer Vision." />
+  <meta property="og:image" content="https://vfdv52.github.io/img/head.png" />
+  <meta property="og:url" content="https://vfdv52.github.io/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
   <style>
-    , ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* ==========================================================================
+   Yifang Wang — Academic Homepage
+   Original Editorial System with 4 Curated Palettes:
+   1. forest   (Warm Paper & Deep Forest + Terracotta)  — Default
+   2. crimson  (Warm Ivory & Academic Crimson + Amber)
+   3. obsidian (Warm Obsidian & Burnished Amber + Sage) — Dark
+   4. glacier  (Mist Glacier & Deep Teal + Warm Sand)
+   ========================================================================== */
 
-    :root {
-      --primary: #4a6fa5;
-      --primary-light: #e8f0fb;
-      --accent: #2a9d8f;
-      --text: #333;
-      --text-light: #666;
-      --border: #e0e0e0;
-      --bg: #fafafa;
-      --sidebar-width: 260px;
-    }
+:root,
+html[data-theme="forest"] {
+  --bg: #f7f5f0;
+  --bg-alt: #f0ece3;
+  --surface: #ffffff;
+  --surface-hover: #fbfaf6;
+  --nav-bg: rgba(247, 245, 240, 0.82);
+  --border: #e3ddd1;
+  --border-strong: #cfc7b8;
+  --text: #1c201e;
+  --text-muted: #525955;
+  --text-subtle: #7a817c;
+  --primary: #1f5e4b;
+  --primary-hover: #17493a;
+  --primary-soft: rgba(31, 94, 75, 0.09);
+  --primary-border: rgba(31, 94, 75, 0.24);
+  --accent: #c45d3e;
+  --accent-soft: rgba(196, 93, 62, 0.10);
+  --accent-border: rgba(196, 93, 62, 0.28);
+  --shadow-sm: 0 1px 2px rgba(28, 32, 30, 0.04), 0 4px 12px rgba(28, 32, 30, 0.04);
+  --shadow-md: 0 12px 32px rgba(28, 32, 30, 0.08);
+  --hero-glow-a: rgba(31, 94, 75, 0.08);
+  --hero-glow-b: rgba(196, 93, 62, 0.09);
+  --canvas-stroke: rgba(31, 94, 75, 0.13);
+  --canvas-accent: rgba(196, 93, 62, 0.18);
+  --code-bg: #f2eee6;
+  --badge-fg: #ffffff;
+  color-scheme: light;
+}
 
-    body {
-      font-family: 'Lato', sans-serif;
-      color: var(--text);
-      background: var(--bg);
-      line-height: 1.7;
-    }
+html[data-theme="crimson"] {
+  --bg: #fafaf8;
+  --bg-alt: #f3f0ea;
+  --surface: #ffffff;
+  --surface-hover: #fdfcf9;
+  --nav-bg: rgba(250, 250, 248, 0.84);
+  --border: #e6e1d9;
+  --border-strong: #d3cbc0;
+  --text: #1c1b1a;
+  --text-muted: #4d4a46;
+  --text-subtle: #78746e;
+  --primary: #8b2e2e;
+  --primary-hover: #6f2222;
+  --primary-soft: rgba(139, 46, 46, 0.085);
+  --primary-border: rgba(139, 46, 46, 0.24);
+  --accent: #b5651d;
+  --accent-soft: rgba(181, 101, 29, 0.10);
+  --accent-border: rgba(181, 101, 29, 0.28);
+  --shadow-sm: 0 1px 2px rgba(28, 27, 26, 0.04), 0 4px 12px rgba(28, 27, 26, 0.04);
+  --shadow-md: 0 12px 32px rgba(28, 27, 26, 0.08);
+  --hero-glow-a: rgba(139, 46, 46, 0.07);
+  --hero-glow-b: rgba(181, 101, 29, 0.09);
+  --canvas-stroke: rgba(139, 46, 46, 0.12);
+  --canvas-accent: rgba(181, 101, 29, 0.17);
+  --code-bg: #f5f2ec;
+  --badge-fg: #ffffff;
+  color-scheme: light;
+}
 
-    a { color: var(--primary); text-decoration: none; }
-    a:hover { text-decoration: underline; color: var(--accent); }
+html[data-theme="obsidian"] {
+  --bg: #111110;
+  --bg-alt: #171614;
+  --surface: #1c1b19;
+  --surface-hover: #22201d;
+  --nav-bg: rgba(17, 17, 16, 0.82);
+  --border: #2a2824;
+  --border-strong: #3c3832;
+  --text: #f3efe6;
+  --text-muted: #b5aea0;
+  --text-subtle: #827c70;
+  --primary: #d99b4e;
+  --primary-hover: #e8af66;
+  --primary-soft: rgba(217, 155, 78, 0.12);
+  --primary-border: rgba(217, 155, 78, 0.32);
+  --accent: #6ba88f;
+  --accent-soft: rgba(107, 168, 143, 0.13);
+  --accent-border: rgba(107, 168, 143, 0.32);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --hero-glow-a: rgba(217, 155, 78, 0.10);
+  --hero-glow-b: rgba(107, 168, 143, 0.08);
+  --canvas-stroke: rgba(217, 155, 78, 0.14);
+  --canvas-accent: rgba(107, 168, 143, 0.18);
+  --code-bg: #151412;
+  --badge-fg: #141210;
+  color-scheme: dark;
+}
 
-    /* ── Layout ── */
-    .layout {
-      display: flex;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 40px 20px;
-      gap: 40px;
-    }
+html[data-theme="glacier"] {
+  --bg: #f4f7f8;
+  --bg-alt: #eaf0f2;
+  --surface: #ffffff;
+  --surface-hover: #fafcfd;
+  --nav-bg: rgba(244, 247, 248, 0.84);
+  --border: #d8e3e7;
+  --border-strong: #bfd0d6;
+  --text: #0f242b;
+  --text-muted: #435c65;
+  --text-subtle: #6d858e;
+  --primary: #0d6e6e;
+  --primary-hover: #095555;
+  --primary-soft: rgba(13, 110, 110, 0.09);
+  --primary-border: rgba(13, 110, 110, 0.24);
+  --accent: #c98a2e;
+  --accent-soft: rgba(201, 138, 46, 0.11);
+  --accent-border: rgba(201, 138, 46, 0.30);
+  --shadow-sm: 0 1px 2px rgba(15, 36, 43, 0.04), 0 4px 12px rgba(15, 36, 43, 0.04);
+  --shadow-md: 0 12px 32px rgba(15, 36, 43, 0.08);
+  --hero-glow-a: rgba(13, 110, 110, 0.08);
+  --hero-glow-b: rgba(201, 138, 46, 0.09);
+  --canvas-stroke: rgba(13, 110, 110, 0.13);
+  --canvas-accent: rgba(201, 138, 46, 0.18);
+  --code-bg: #edf3f5;
+  --badge-fg: #ffffff;
+  color-scheme: light;
+}
 
-    /* ── Sidebar ── */
-    .sidebar {
-      width: var(--sidebar-width);
-      flex-shrink: 0;
-    }
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  overflow-x: hidden;
+}
 
-    .sidebar-sticky {
-      position: sticky;
-      top: 30px;
-    }
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+a:hover { color: var(--primary-hover); }
 
-    .avatar-wrap {
-      text-align: center;
-      margin-bottom: 20px;
-    }
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+.serif {
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+}
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
 
-    .avatar {
-      width: 160px;
-      height: 160px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--border);
-      display: block;
-      margin: 0 auto;
-    }
+/* ── Reading Progress Bar ── */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  z-index: 120;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 0.08s linear;
+}
 
-    .sidebar h1 {
-      font-family: 'Raleway', sans-serif;
-      font-size: 1.4rem;
-      font-weight: 700;
-      text-align: center;
-      margin-bottom: 4px;
-      color: var(--text);
-    }
+/* ── Top Navigation ── */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 66px;
+  z-index: 100;
+  background: var(--nav-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+.nav.scrolled { border-bottom-color: var(--border); }
+.nav-inner {
+  max-width: 1120px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 14.5px;
+  letter-spacing: -0.01em;
+  flex-shrink: 0;
+}
+.brand:hover { color: var(--text); }
+.brand-mark {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+.brand-sub { color: var(--primary); }
 
-    .sidebar .position {
-      font-size: 0.85rem;
-      color: var(--text-light);
-      text-align: center;
-      margin-bottom: 16px;
-    }
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+}
+.nav-links a {
+  display: block;
+  padding: 6px 11px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text);
+  background: var(--primary-soft);
+}
 
-    .sidebar-links {
-      list-style: none;
-      margin-bottom: 20px;
-    }
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
 
-    .sidebar-links li {
-      padding: 4px 0;
-      font-size: 0.88rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-light);
-    }
+/* 4-Palette Theme Switcher */
+.palette-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.palette-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+.palette-btn:hover { color: var(--text); }
+.palette-btn.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+}
+.swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  flex-shrink: 0;
+}
+.swatch-forest { background: linear-gradient(135deg, #1f5e4b 52%, #c45d3e 52%); }
+.swatch-crimson { background: linear-gradient(135deg, #8b2e2e 52%, #b5651d 52%); }
+.swatch-obsidian { background: linear-gradient(135deg, #111110 52%, #d99b4e 52%); border-color: rgba(255,255,255,0.28); }
+.swatch-glacier { background: linear-gradient(135deg, #0d6e6e 52%, #c98a2e 52%); }
 
-    .sidebar-links li i {
-      width: 16px;
-      color: var(--primary);
-      flex-shrink: 0;
-    }
+.nav-blog-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--primary);
+  color: var(--badge-fg);
+  border: 1px solid transparent;
+}
+.nav-blog-btn:hover {
+  background: var(--primary-hover);
+  color: var(--badge-fg);
+}
 
-    .social-icons {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 12px;
-    }
+.nav-toggle {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+}
+.nav-toggle span {
+  width: 16px;
+  height: 1.8px;
+  background: var(--text);
+  border-radius: 2px;
+}
 
-    .social-icons a {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--primary-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--primary);
-      font-size: 0.9rem;
-      transition: background 0.2s, color 0.2s;
-    }
+/* ── Hero Section ── */
+.hero {
+  position: relative;
+  padding: 124px 0 88px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(ellipse 56% 62% at 14% 24%, var(--hero-glow-a), transparent 72%),
+    radial-gradient(ellipse 48% 58% at 86% 42%, var(--hero-glow-b), transparent 70%),
+    var(--bg);
+}
+#heroCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.9;
+}
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.45fr 0.72fr;
+  gap: 44px;
+  align-items: center;
+}
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+.hero-kicker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.hero-name {
+  font-size: clamp(44px, 5.6vw, 66px);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 1.04;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+.hero-role {
+  font-size: clamp(16px, 1.65vw, 19px);
+  font-weight: 500;
+  color: var(--primary);
+  margin: 0 0 16px;
+  letter-spacing: -0.005em;
+}
+.hero-bio {
+  font-size: 15.5px;
+  color: var(--text-muted);
+  margin: 0 0 22px;
+  max-width: 590px;
+}
+.hero-bio strong { color: var(--text); font-weight: 600; }
 
-    .social-icons a:hover {
-      background: var(--primary);
-      color: white;
-      text-decoration: none;
-    }
+.venue-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+.venue-chip {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+.venue-chip.highlight {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  font-weight: 600;
+}
 
-    /* ── Main Content ── */
-    .main { flex: 1; min-width: 0; }
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+  transition: transform 0.16s ease, border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--badge-fg);
+}
+.btn-primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: var(--badge-fg);
+}
+.btn-accent {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+.btn-accent:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.btn svg { width: 15px; height: 15px; flex-shrink: 0; }
 
-    section { margin-bottom: 44px; }
+/* Hero Compact Profile Card (small circular emblem + academic at-a-glance) */
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+}
+.portrait-frame {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  border-radius: 18px;
+  padding: 24px 22px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+.portrait-frame::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 18px;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--primary-border), transparent 55%, var(--accent-border));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.profile-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+.portrait-media {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid var(--primary-border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  background: var(--bg-alt);
+}
+.portrait-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+}
+.profile-card-id strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.25;
+}
+.profile-card-id span {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.profile-meta-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.profile-meta-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.profile-meta-list .mk {
+  font-size: 11.5px;
+  color: var(--text-subtle);
+  flex-shrink: 0;
+}
+.profile-meta-list .mv {
+  color: var(--text);
+  font-weight: 500;
+  text-align: right;
+}
 
-    .section-title {
-      font-family: 'Raleway', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--primary);
-      border-bottom: 2px solid var(--primary);
-      padding-bottom: 6px;
-      margin-bottom: 20px;
-    }
+/* ── Section Layout ── */
+.section {
+  padding: 78px 0;
+  border-bottom: 1px solid var(--border);
+}
+.section.alt { background: var(--bg-alt); }
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-bottom: 34px;
+}
+.sec-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.sec-idx {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+.sec-head h2 {
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.sec-note {
+  font-size: 13.5px;
+  color: var(--text-subtle);
+  margin: 0;
+}
 
-    /* About */
-    .about-text p { margin-bottom: 10px; font-size: 0.95rem; }
+/* ── 01 About ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.32fr 0.88fr;
+  gap: 40px;
+  align-items: start;
+}
+.about-copy p {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+}
+.about-copy p:last-of-type { margin-bottom: 18px; }
+.about-copy strong { color: var(--text); font-weight: 600; }
 
-    .interest-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
+.interest-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.interest-pill {
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
 
-    .tag {
-      background: var(--primary-light);
-      color: var(--primary);
-      border-radius: 4px;
-      padding: 3px 10px;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.stat-num {
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--primary);
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+.stat-num.accent { color: var(--accent); }
+.stat-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.stat-sub {
+  font-size: 11.5px;
+  color: var(--text-subtle);
+}
 
-    /* Publications */
-    .pub-list { list-style: none; }
+/* ── 02 Research Focus ── */
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.research-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.research-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-md);
+}
+.rc-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.rc-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.rc-icon.accent {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.rc-icon svg { width: 18px; height: 18px; }
+.research-card h3 {
+  font-size: 17.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+.research-card p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0 0 16px;
+  flex: 1;
+}
+.rc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rc-tags span {
+  font-size: 11.5px;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
 
-    .pub-item {
-      display: flex;
-      gap: 16px;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--border);
-    }
+/* ── 03 Publications ── */
+.pub-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.filter-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.filter-btn:hover {
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+.filter-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--badge-fg);
+}
 
-    .pub-item:last-child { border-bottom: none; }
+.pub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pub-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 18px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.pub-card:hover {
+  border-color: var(--primary-border);
+  background: var(--surface-hover);
+}
+.pub-card[hidden] { display: none; }
+.pub-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-top: 2px;
+}
+.pub-year {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--primary);
+  color: var(--badge-fg);
+}
+.pub-role-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  white-space: nowrap;
+}
+.pub-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+.pub-title-link,
+.exp-title-link {
+  color: var(--text);
+  display: inline;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+.pub-title-link:hover,
+.exp-title-link:hover {
+  color: var(--primary);
+}
+.ext-arrow {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 0.85em;
+  color: var(--primary);
+  opacity: 0.78;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+  vertical-align: baseline;
+}
+.pub-title-link:hover .ext-arrow,
+.exp-title-link:hover .ext-arrow,
+.pbadge-link:hover .ext-arrow {
+  transform: translate(2px, -2px);
+  opacity: 1;
+}
+.pbadge-link {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.pbadge-link.is-springer {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+.pbadge-link.is-arxiv {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+.pbadge-link.is-springer:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--badge-fg);
+}
+.pbadge-link.is-arxiv:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.pbadge-link:hover .ext-arrow {
+  color: currentColor;
+}
+.pub-authors {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.pub-authors .me {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-border);
+  text-underline-offset: 3px;
+}
+.pub-venue {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+.pub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.pbadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: inherit;
+}
+.pbadge:hover {
+  border-color: var(--primary-border);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.pbadge-status {
+  cursor: default;
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+.pbadge-status:hover { background: var(--primary-soft); }
+.bibtex-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  overflow-x: auto;
+  position: relative;
+}
+.bibtex-box pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.bibtex-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.bibtex-copy:hover { border-color: var(--primary); color: var(--primary); }
 
-    .pub-year {
-      flex-shrink: 0;
-      width: 48px;
-      text-align: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: white;
-      background: var(--primary);
-      border-radius: 4px;
-      height: fit-content;
-      padding: 3px 0;
-      margin-top: 2px;
-    }
+/* ── 04 Research Experience (Timeline) ── */
+.exp-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-left: 22px;
+}
+.exp-timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: var(--border-strong);
+}
+.exp-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+}
+.exp-card::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 25px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2.5px solid var(--primary);
+}
+.exp-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-bottom: 6px;
+}
+.exp-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+.exp-period {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.exp-meta {
+  font-size: 13px;
+  color: var(--primary);
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+.exp-bullets {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.exp-bullets li { margin-bottom: 4px; }
+.exp-bullets li:last-child { margin-bottom: 0; }
 
-    .pub-body { flex: 1; min-width: 0; }
+/* ── 05 Education ── */
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.edu-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+.edu-period {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.edu-card h3 {
+  font-size: 18.5px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.edu-degree {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.edu-note {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
 
-    .pub-title {
-      font-weight: 700;
-      font-size: 0.95rem;
-      margin-bottom: 3px;
-      color: var(--text);
-    }
+/* ── 06 Honors & Technical Profile ── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+.panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  margin-bottom: 16px;
+}
+.award-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.award-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.award-list li:first-child { padding-top: 2px; }
+.award-list li:last-child { border-bottom: 0; padding-bottom: 2px; }
+.award-title { font-size: 14px; font-weight: 600; color: var(--text); }
+.award-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+.award-year { font-size: 12px; color: var(--accent); font-weight: 600; white-space: nowrap; }
 
-    .pub-authors {
-      font-size: 0.85rem;
-      color: var(--text-light);
-      margin-bottom: 3px;
-    }
+.skill-group { margin-bottom: 16px; }
+.skill-group:last-child { margin-bottom: 0; }
+.skill-group-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-subtle);
+  margin-bottom: 8px;
+}
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.skill-pills span {
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 7px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
 
-    .pub-authors .me { font-weight: 700; color: var(--text); }
+/* ── 07 Contact ── */
+.contact-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 36px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+.contact-box h2 {
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 600;
+  margin: 8px 0 12px;
+}
+.contact-box p {
+  font-size: 14.5px;
+  color: var(--text-muted);
+  margin: 0;
+}
+.contact-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.clink {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 13px 15px;
+  border-radius: 11px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+.clink:hover {
+  border-color: var(--primary-border);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.clink .clabel {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
 
-    .pub-venue {
-      font-size: 0.83rem;
-      color: var(--accent);
-      font-style: italic;
-      margin-bottom: 6px;
-    }
+/* ── Footer & Back to Top ── */
+.footer {
+  padding: 28px 0 36px;
+  font-size: 12.5px;
+  color: var(--text-subtle);
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.totop {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  z-index: 80;
+}
+.totop.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.totop:hover { border-color: var(--primary); color: var(--primary); }
 
-    .pub-links { display: flex; gap: 6px; flex-wrap: wrap; }
+/* ── Reveal Animation (progressive: visible by default if JS disabled) ── */
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.js-reveal .reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
 
-    .badge {
-      font-size: 0.75rem;
-      padding: 2px 8px;
-      border-radius: 3px;
-      font-weight: 600;
-      text-decoration: none;
-    }
+/* ── Responsive ── */
+@media (max-width: 980px) {
+  .nav-links {
+    display: none;
+    position: fixed;
+    top: 66px;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    box-shadow: var(--shadow-md);
+  }
+  .nav-links.open { display: flex; }
+  .nav-toggle { display: inline-flex; }
+  .palette-btn .pname { display: none; }
+  .palette-btn { padding: 5px 6px; }
+  .hero-grid,
+  .about-grid,
+  .two-col,
+  .contact-box { grid-template-columns: 1fr; }
+  .hero { padding: 104px 0 64px; }
+  .hero-visual { justify-content: flex-start; max-width: 360px; }
+}
 
-    .badge-paper {
-      background: #e8f0fb;
-      color: var(--primary);
-      border: 1px solid #b3c9ef;
-    }
+@media (max-width: 720px) {
+  .wrap, .nav-inner { padding: 0 18px; }
+  .section { padding: 56px 0; }
+  .hero-kicker { font-size: 11px; padding: 4px 10px; }
+  .research-grid,
+  .edu-grid,
+  .contact-links { grid-template-columns: 1fr; }
+  .pub-card { grid-template-columns: 1fr; gap: 10px; }
+  .pub-left { flex-direction: row; align-items: center; }
+  .contact-box { padding: 24px; }
+  .nav-blog-btn { display: none; }
+}
 
-    .badge-code {
-      background: #e8f6f4;
-      color: var(--accent);
-      border: 1px solid #a8dbd5;
-    }
-
-    .badge-review {
-      background: #fff3e0;
-      color: #e67e22;
-      border: 1px solid #f5c07a;
-    }
-
-    .badge:hover { opacity: 0.8; text-decoration: none; }
-
-    /* Education */
-    .edu-item { margin-bottom: 18px; }
-
-    .edu-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-
-    .edu-school {
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .edu-date {
-      font-size: 0.82rem;
-      color: var(--text-light);
-    }
-
-    .edu-degree {
-      font-size: 0.88rem;
-      color: var(--text-light);
-      margin-top: 2px;
-    }
-
-    .edu-note {
-      font-size: 0.83rem;
-      color: var(--accent);
-      margin-top: 2px;
-    }
-
-    /* Experience */
-    .exp-item { margin-bottom: 20px; }
-
-    .exp-paper-title {
-      font-weight: 700;
-      font-size: 0.95rem;
-      margin-bottom: 3px;
-      color: var(--text);
-    }
-
-    .exp-header {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-bottom: 6px;
-    }
-
-    .exp-meta {
-      font-size: 0.85rem;
-      color: var(--text-light);
-    }
-
-    .exp-date {
-      font-size: 0.82rem;
-      color: var(--text-light);
-    }
-
-    .exp-list {
-      padding-left: 18px;
-      font-size: 0.88rem;
-    }
-
-    .exp-list li { margin-bottom: 3px; }
-
-    /* Awards */
-    .award-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.9rem;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-
-    .award-item:last-child { border-bottom: none; }
-
-    .award-name { font-weight: 600; }
-
-    .award-year {
-      font-size: 0.82rem;
-      color: var(--text-light);
-    }
-
-    /* Skills */
-    .skill-row { margin-bottom: 10px; font-size: 0.88rem; }
-    .skill-label { font-weight: 700; color: var(--text); }
-
-    /* Responsive */
   </style>
+  <script>
+    (function () {
+      var valid = ["forest", "crimson", "obsidian", "glacier"];
+      var q = new URLSearchParams(location.search).get("theme");
+      var saved = null;
+      try { saved = localStorage.getItem("yifang-homepage-theme"); } catch (e) {}
+      var t = valid.indexOf(q) !== -1 ? q : (valid.indexOf(saved) !== -1 ? saved : "forest");
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
 </head>
 <body>
 
-<div class="layout">
+<div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 
-  <!-- ── Sidebar ── -->
-  <aside class="sidebar">
-    <div class="sidebar-sticky">
-      <div class="avatar-wrap">
-        <img class="avatar" src="img/head.png" alt="Yifang Wang"/>
+<!-- ═══════════════ TOP NAVIGATION ═══════════════ -->
+<nav class="nav" id="nav" aria-label="Primary Navigation">
+  <div class="nav-inner">
+    <a class="brand mono" href="#top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>yifang<span class="brand-sub">.wang</span></span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#honors">Honors</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="palette-switcher" role="radiogroup" aria-label="Color palette">
+        <button type="button" class="palette-btn active" data-theme-choice="forest" role="radio" aria-checked="true" title="Forest Paper — Warm ivory &amp; deep pine">
+          <span class="swatch swatch-forest" aria-hidden="true"></span><span class="pname">Forest</span>
+        </button>
+        <button type="button" class="palette-btn" data-theme-choice="crimson" role="radio" aria-checked="false" title="Academic Crimson — Ivory &amp; burgundy">
+          <span class="swatch swatch-crimson" aria-hidden="true"></span><span class="pname">Crimson</span>
+        </button>
+        <button type="button" class="palette-btn" data-theme-choice="obsidian" role="radio" aria-checked="false" title="Obsidian Amber — Charcoal dark &amp; warm gold">
+          <span class="swatch swatch-obsidian" aria-hidden="true"></span><span class="pname">Obsidian</span>
+        </button>
+        <button type="button" class="palette-btn" data-theme-choice="glacier" role="radio" aria-checked="false" title="Nordic Glacier — Mist slate &amp; deep teal">
+          <span class="swatch swatch-glacier" aria-hidden="true"></span><span class="pname">Glacier</span>
+        </button>
+      </div>
+      <a class="nav-blog-btn" href="https://ylf9653.top/" target="_blank" rel="noopener">Notes ↗</a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<header class="hero" id="top">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-kicker mono">
+        <span class="hero-kicker-dot" aria-hidden="true"></span>
+        <span>AI Researcher · LLMs · Embodied AI · Computer Vision</span>
+      </div>
+      <h1 class="hero-name serif">Yifang Wang</h1>
+      <p class="hero-role">Large Language Models · Embodied AI · Computer Vision</p>
+      <p class="hero-bio">
+        My research focuses on <strong>Large Language Models</strong>, <strong>Embodied AI</strong>, and
+        <strong>Computer Vision</strong> — spanning vision-language-action policies, world models,
+        multimodal representation learning, and practical foundation model evaluation.
+      </p>
+
+      <div class="venue-strip mono">
+        <span class="venue-chip highlight">MICCAI '26</span>
+        <span class="venue-chip highlight">MICCAI '25</span>
+        <span class="venue-chip">IEEE BIBM '26</span>
+        <span class="venue-chip">KDD '26 D&amp;B</span>
+        <span class="venue-chip">ICIC '26 &amp; '25</span>
       </div>
 
-      <h1>Yifang Wang</h1>
-      <div class="position">MSc Student @ UCL</div>
-
-      <ul class="sidebar-links">
-        <li><i class="fas fa-university"></i> University College London</li>
-        <li><i class="fas fa-map-marker-alt"></i> London, United Kingdom</li>
-        <li>
-          <i class="fas fa-envelope"></i>
-          <a href="mailto:ucapaci@ucl.ac.uk">ucapaci@ucl.ac.uk</a>
-        </li>
-      </ul>
-
-      <div class="social-icons">
-        <a href="https://vfdv52.github.io/" title="Homepage" target="_blank"><i class="fas fa-home"></i></a>
-        <a href="https://orcid.org/0009-0009-4602-5127" title="ORCID" target="_blank"><i class="fab fa-orcid"></i></a>
-        <a href="https://scholar.google.com/citations?user=UYn5fBUAAAAJ&hl=en" title="Google Scholar" target="_blank"><i class="fas fa-graduation-cap"></i></a>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#publications">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Publications
+        </a>
+        <a class="btn btn-accent" href="https://ylf9653.top/" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Blog ↗
+        </a>
+        <a class="btn" href="https://scholar.google.com/citations?user=UYn5fBUAAAAJ&amp;hl=en" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          Scholar
+        </a>
+        <a class="btn" href="https://github.com/vfdv52" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://orcid.org/0009-0009-4602-5127" target="_blank" rel="noopener">ORCID</a>
       </div>
     </div>
-  </aside>
 
-  <!-- ── Main ── -->
-  <main class="main">
+    <div class="hero-visual">
+      <div class="portrait-frame">
+        <div class="profile-card-head">
+          <div class="portrait-media">
+            <img src="img/head.png" alt="Yifang Wang" loading="eager" />
+          </div>
+          <div class="profile-card-id">
+            <strong class="serif">Yifang Wang</strong>
+            <span class="mono">AI Researcher</span>
+          </div>
+        </div>
+        <ul class="profile-meta-list">
+          <li><span class="mk mono">Focus</span><span class="mv">LLMs · Embodied AI · CV</span></li>
+          <li><span class="mk mono">Venues</span><span class="mv">MICCAI · KDD · BIBM · ICIC</span></li>
+          <li><span class="mk mono">Blog</span><span class="mv"><a href="https://ylf9653.top/" target="_blank" rel="noopener">ylf9653.top ↗</a></span></li>
+          <li><span class="mk mono">Email</span><span class="mv"><a href="mailto:ylfanwa@163.com">ylfanwa@163.com</a></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
 
-    <!-- About -->
-    <section id="about">
-      <div class="about-text">
+<main>
+
+<!-- ═══════════════ 01 ABOUT ═══════════════ -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-title-group">
+        <span class="sec-idx mono">01</span>
+        <h2 class="serif">About</h2>
+      </div>
+      <p class="sec-note mono">Research statement &amp; overview</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-copy reveal">
         <p>
-          I am an MSc student in <strong>Scientific and Data Intensive Computing</strong> at
-          <a href="https://www.ucl.ac.uk/" target="_blank">University College London (UCL)</a>.
-          I received my BSc in Data Science and Big Data Technology from
-          <a href="https://www.xjtlu.edu.cn/" target="_blank">Xi'an Jiaotong-Liverpool University (XJTLU)</a>.
+          I received my MSc with <strong>Distinction</strong> in <strong>Scientific and Data Intensive Computing</strong> from
+          <a href="https://www.ucl.ac.uk/" target="_blank" rel="noopener">University College London (UCL)</a>,
+          after completing my BSc in Data Science and Big Data Technology at
+          <a href="https://www.xjtlu.edu.cn/" target="_blank" rel="noopener">Xi'an Jiaotong-Liverpool University (XJTLU)</a>.
+          Previously, I also collaborated as a visiting research intern with teams at <strong>MBZUAI</strong> and international collaborators across the UK, China, and Australia.
         </p>
         <p>
-          My research focuses on building robust and practical AI systems at the intersection of
-          computer vision, multi-modal learning, and medical image analysis.
-          I am particularly interested in representation learning under noisy or incomplete data,
-          and the real-world robustness of medical foundation models.
+          My research centers on <strong>Large Language Models</strong>, <strong>Embodied AI</strong>, and
+          <strong>Computer Vision</strong>, including vision-language-action (VLA) models, world models,
+          multimodal learning, and foundation model robustness in real-world scenarios.
         </p>
-        <div class="interest-tags">
-          <span class="tag">Artificial Intelligence</span>
-          <span class="tag">Computer Vision</span>
-          <span class="tag">Multi-modal Learning</span>
-          <span class="tag">Medical Image Analysis</span>
-          <span class="tag">Embodied AI</span>
-          
+        <p>
+          I also maintain a public reading &amp; paper-analysis blog at
+          <a href="https://ylf9653.top/" target="_blank" rel="noopener">ylf9653.top</a>,
+          where I share technical deep dives on LLMs, vision-language-action policies, world models, and time-series forecasting.
+        </p>
+        <div class="interest-list">
+          <span class="interest-pill">Large Language Models</span>
+          <span class="interest-pill">Embodied AI</span>
+          <span class="interest-pill">Computer Vision</span>
+          <span class="interest-pill">Multimodal Learning</span>
+          <span class="interest-pill">Medical Image Analysis</span>
         </div>
       </div>
-    </section>
 
-    <!-- Publications -->
-    <section id="publications">
-      <div class="section-title">Publications</div>
-      <ul class="pub-list">
-
-        <li class="pub-item">
-          <div class="pub-year">2026</div>
-          <div class="pub-body">
-            <div class="pub-title">DPFT: A Framework for Decomposed Probabilistic Forecasting with Transformers</div>
-            <div class="pub-authors">
-              <span class="me">Yifang Wang</span>, Boliang Yuan, Mengjie Mao, Xinyun Zhang, Yiheng Zhong, Xinkun Wang, Senwei Liang
-            </div>
-            <div class="pub-venue">ICIC 2026 (International Conference on Intelligent Computing)</div>
-            <div class="pub-links">
-              <span class="badge badge-paper">Accepted</span>
-              <a class="badge badge-code" href="https://anonymous.4open.science/w/DPFT-7A71" target="_blank"><i class="fas fa-code"></i> Code</a>
-            </div>
-          </div>
-        </li>
-
-        <li class="pub-item">
-          <div class="pub-year">2026</div>
-          <div class="pub-body">
-            <div class="pub-title">SAIF: A Stability-Aware Inference Framework for Medical Image Segmentation with Segment Anything Model</div>
-            <div class="pub-authors">
-              Ke Wu, Shiqi Chen, Yiheng Zhong, Hengxian Lin, Yingxue Su, <span class="me">Yifang Wang</span>, Junhao Jin, Guangyu Ren
-            </div>
-            <div class="pub-venue">IEEE BIBM 2026 (International Conference on Bioinformatics and Biomedicine)</div>
-            <div class="pub-links">
-              <span class="badge badge-paper">Accepted</span>
-              <a class="badge badge-paper" href="https://arxiv.org/abs/2603.13533" target="_blank"><i class="fas fa-file-pdf"></i> arXiv</a>
-              <a class="badge badge-code" href="https://anonymous.4open.science/r/SAIF" target="_blank"><i class="fas fa-code"></i> Code</a>
-            </div>
-          </div>
-        </li>
-
-        <li class="pub-item">
-          <div class="pub-year">2026</div>
-          <div class="pub-body">
-            <div class="pub-title">MedFM-Robust: Benchmarking Robustness of Medical Foundation Models</div>
-            <div class="pub-authors">
-              Xiangxiang Cui, <span class="me">Yifang Wang</span>, Lijie Hu, Tianjin Huang, Lu Yin
-            </div>
-            <div class="pub-venue">MICCAI 2026 (Medical Image Computing and Computer Assisted Intervention)</div>
-            <div class="pub-links">
-              <span class="badge badge-paper">Accepted</span>
-              <a class="badge badge-code" href="https://anonymous.4open.science/r/MedFM-Robust--CE63" target="_blank"><i class="fas fa-code"></i> Code</a>
-            </div>
-          </div>
-        </li>
-
-        <li class="pub-item">
-          <div class="pub-year">2025</div>
-          <div class="pub-body">
-            <div class="pub-title">Robust Multimodal Learning for Ophthalmic Disease Grading via Disentangled Representation</div>
-            <div class="pub-authors">
-              <span class="me">Yifang Wang</span>, Xinkun Wang, Senwei Liang, Feilong Tang, Chengzhi Liu, Ming Hu, Chao Hu, Junjun He, Zongyuan Ge, Imran Razzak
-            </div>
-            <div class="pub-venue">MICCAI 2025</div>
-            <div class="pub-links">
-              <a class="badge badge-paper" href="https://arxiv.org/abs/2503.05319" target="_blank"><i class="fas fa-file-pdf"></i> arXiv</a>
-            </div>
-          </div>
-        </li>
-
-        <li class="pub-item">
-          <div class="pub-year">2025</div>
-          <div class="pub-body">
-            <div class="pub-title">Beyond Words: AuraLLM and SignMST-C for Sign Language Production and Bidirectional Accessibility</div>
-            <div class="pub-authors">
-              Yulong Li, Yuxuan Zhang, Feilong Tang, Ming Hu, Zhixiang Lu, Haochen Xue, Jianghao Wu, Mian Zhou, Kang Dang, Chong Li, <span class="me">Yifang Wang</span>, Imran Razzak, Jionglong Su
-            </div>
-            <div class="pub-venue">KDD 2026 Datasets and Benchmarks Track Poster</div>
-            <div class="pub-links">
-              <a class="badge badge-paper" href="https://arxiv.org/abs/2501.00765" target="_blank"><i class="fas fa-file-pdf"></i> arXiv</a>
-            </div>
-          </div>
-        </li>
-
-        <li class="pub-item">
-          <div class="pub-year">2025</div>
-          <div class="pub-body">
-            <div class="pub-title">HBLSIR: Information Diffusion Modeling on Inherent Public Opinion Structure, Multidimensional Emotion and Dynamic Susceptibility</div>
-            <div class="pub-authors">
-              Simin Lai, Senwei Liang, <span class="me">Yifang Wang</span>, Qingxia Li, Jionglong Su
-            </div>
-            <div class="pub-venue">ICIC 2025</div>
-            <div class="pub-links">
-              <a class="badge badge-paper" href="https://link.springer.com/chapter/10.1007/978-981-96-9986-5_30" target="_blank"><i class="fas fa-external-link-alt"></i> Springer</a>
-            </div>
-          </div>
-        </li>
-
-      </ul>
-    </section>
-
-    <!-- Education -->
-    <section id="education">
-      <div class="section-title">Education</div>
-
-      <div class="edu-item">
-        <div class="edu-header">
-          <span class="edu-school">University College London (UCL)</span>
-          <span class="edu-date">Sep 2025 – Sep 2026</span>
+      <div class="stats-grid reveal">
+        <div class="stat-card">
+          <div class="stat-num serif">6</div>
+          <div class="stat-label">Peer-Reviewed Papers</div>
+          <div class="stat-sub mono">2025 – 2026</div>
         </div>
-        <div class="edu-degree">MSc Scientific and Data Intensive Computing &nbsp;·&nbsp; London, UK</div>
+        <div class="stat-card">
+          <div class="stat-num accent serif">4</div>
+          <div class="stat-label">1st / Co-1st / 2nd Author</div>
+          <div class="stat-sub mono">MICCAI · ICIC</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num serif">4</div>
+          <div class="stat-label">Academic Venues</div>
+          <div class="stat-sub mono">MICCAI · KDD · BIBM · ICIC</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num accent serif">120+</div>
+          <div class="stat-label">Public Paper Notes</div>
+          <div class="stat-sub mono"><a href="https://ylf9653.top/" target="_blank" rel="noopener">ylf9653.top ↗</a></div>
+        </div>
       </div>
+    </div>
+  </div>
+</section>
 
-      <div class="edu-item">
-        <div class="edu-header">
-          <span class="edu-school">Xi'an Jiaotong-Liverpool University (XJTLU)</span>
-          <span class="edu-date">Sep 2020 – Jul 2025</span>
-        </div>
-        <div class="edu-degree">BSc Data Science and Big Data Technology &nbsp;·&nbsp; Suzhou, China</div>
-        <div class="edu-note">🏅 University Academic Achievement Award (Top 10%), 2023/2024</div>
+<!-- ═══════════════ 02 RESEARCH FOCUS ═══════════════ -->
+<section class="section alt" id="research">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-title-group">
+        <span class="sec-idx mono">02</span>
+        <h2 class="serif">Research Focus</h2>
       </div>
-    </section>
+      <p class="sec-note mono">Four interconnected directions</p>
+    </div>
 
-    <!-- Experience -->
-    <section id="experience">
-      <div class="section-title">Research Experience</div>
-
-      <div class="exp-item">
-        <div class="exp-paper-title">DPFT: A Framework for Decomposed Probabilistic Forecasting with Transformers</div>
-        <div class="exp-header">
-          <span class="exp-meta">First Author</span>
-          <span class="exp-date">Dec 2025 – Present</span>
+    <div class="research-grid">
+      <article class="research-card reveal">
+        <div class="rc-top">
+          <div class="rc-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Medical Foundation Model Robustness</h3>
         </div>
-        <ul class="exp-list">
+        <p>Systematic stress-testing of medical VLMs and segmentation models under clinical perturbations, paired with training-free stability-aware inference for SAM-based medical segmentation.</p>
+        <div class="rc-tags mono">
+          <span>MedFM-Robust · MICCAI'26</span>
+          <span>SAIF · BIBM'26</span>
+        </div>
+      </article>
+
+      <article class="research-card reveal">
+        <div class="rc-top">
+          <div class="rc-icon accent">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18"/><path d="M3 12h18"/></svg>
+          </div>
+          <h3>Multimodal &amp; Disentangled Representation</h3>
+        </div>
+        <p>Learning noise-resilient, modality-disentangled embeddings with self-distillation for incomplete clinical modalities, as well as bidirectional sign language translation and generation.</p>
+        <div class="rc-tags mono">
+          <span>Ophthalmic Grading · MICCAI'25</span>
+          <span>AuraLLM · KDD'26</span>
+        </div>
+      </article>
+
+      <article class="research-card reveal">
+        <div class="rc-top">
+          <div class="rc-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Probabilistic Forecasting &amp; Dynamics</h3>
+        </div>
+        <p>Decomposed Transformer architectures separating aleatoric and epistemic uncertainty for calibrated time-series forecasting, alongside hierarchical Bayesian diffusion modeling.</p>
+        <div class="rc-tags mono">
+          <span>DPFT · ICIC'26</span>
+          <span>HBLSIR · ICIC'25</span>
+        </div>
+      </article>
+
+      <article class="research-card reveal">
+        <div class="rc-top">
+          <div class="rc-icon accent">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          </div>
+          <h3>Embodied AI &amp; Spatial Perception</h3>
+        </div>
+        <p>Bridging visual foundation models, world modeling, and policy learning with real-world robotic perception (ROS, SLAM, and multi-sensor LiDAR/IMU/RGB-D fusion).</p>
+        <div class="rc-tags mono">
+          <span>VLA &amp; World Models</span>
+          <span>ROS · SLAM · Sensor Fusion</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 03 PUBLICATIONS ═══════════════ -->
+<section class="section" id="publications">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-title-group">
+        <span class="sec-idx mono">03</span>
+        <h2 class="serif">Selected Publications</h2>
+      </div>
+      <p class="sec-note">
+        <a href="https://scholar.google.com/citations?user=UYn5fBUAAAAJ&amp;hl=en" target="_blank" rel="noopener">Full profile on Google Scholar ↗</a>
+      </p>
+    </div>
+
+    <div class="pub-filters reveal" role="group" aria-label="Filter publications by topic">
+      <button type="button" class="filter-btn active" data-filter="all">All (6)</button>
+      <button type="button" class="filter-btn" data-filter="medical">Medical AI (3)</button>
+      <button type="button" class="filter-btn" data-filter="multimodal">Multimodal (2)</button>
+      <button type="button" class="filter-btn" data-filter="dynamics">Forecasting &amp; Dynamics (2)</button>
+    </div>
+
+    <div class="pub-list">
+
+      <!-- 1. DPFT -->
+      <article class="pub-card reveal" data-cats="dynamics">
+        <div class="pub-left">
+          <span class="pub-year mono">2026</span>
+          <span class="pub-role-badge mono">1st Author</span>
+        </div>
+        <div>
+          <div class="pub-title">
+            <a class="pub-title-link" href="https://link.springer.com/chapter/10.1007/978-981-92-3450-9_22" target="_blank" rel="noopener">DPFT: A Framework for Decomposed Probabilistic Forecasting with Transformers<span class="ext-arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="pub-authors"><span class="me">Yifang Wang</span>, Boliang Yuan, Mengjie Mao, Xinyun Zhang, Yiheng Zhong, Xinkun Wang, Senwei Liang</div>
+          <div class="pub-venue">ICIC 2026 — International Conference on Intelligent Computing (Springer LNCS)</div>
+          <div class="pub-actions">
+            <span class="pbadge pbadge-status">Published</span>
+            <a class="pbadge pbadge-link is-springer" href="https://link.springer.com/chapter/10.1007/978-981-92-3450-9_22" target="_blank" rel="noopener">Springer Nature <span class="ext-arrow" aria-hidden="true">↗</span></a>
+            <button type="button" class="pbadge" data-bib-toggle="bib-dpft" aria-expanded="false">BibTeX</button>
+          </div>
+          <div class="bibtex-box mono" id="bib-dpft" hidden>
+            <button type="button" class="bibtex-copy mono" data-copy-target="bib-dpft-code">Copy</button>
+            <pre id="bib-dpft-code">@inproceedings{wang2026dpft,
+  title     = {DPFT: A Framework for Decomposed Probabilistic Forecasting with Transformers},
+  author    = {Wang, Yifang and Yuan, Boliang and Mao, Mengjie and Zhang, Xinyun and Zhong, Yiheng and Wang, Xinkun and Liang, Senwei},
+  booktitle = {International Conference on Intelligent Computing (ICIC)},
+  publisher = {Springer Nature Singapore},
+  doi       = {10.1007/978-981-92-3450-9_22},
+  year      = {2026}
+}</pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. MedFM-Robust -->
+      <article class="pub-card reveal" data-cats="medical multimodal">
+        <div class="pub-left">
+          <span class="pub-year mono">2026</span>
+          <span class="pub-role-badge mono">2nd Author</span>
+        </div>
+        <div>
+          <div class="pub-title">
+            <a class="pub-title-link" href="https://link.springer.com/chapter/10.1007/978-3-032-38470-6_18" target="_blank" rel="noopener">MedFM-Robust: Benchmarking Robustness of Medical Foundation Models<span class="ext-arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="pub-authors">Xiangxiang Cui, <span class="me">Yifang Wang</span>, Lijie Hu, Tianjin Huang, Lu Yin</div>
+          <div class="pub-venue">MICCAI 2026 — Medical Image Computing and Computer Assisted Intervention (Springer LNCS)</div>
+          <div class="pub-actions">
+            <span class="pbadge pbadge-status">Published</span>
+            <a class="pbadge pbadge-link is-springer" href="https://link.springer.com/chapter/10.1007/978-3-032-38470-6_18" target="_blank" rel="noopener">Springer Nature <span class="ext-arrow" aria-hidden="true">↗</span></a>
+            <a class="pbadge pbadge-link is-arxiv" href="https://arxiv.org/abs/2605.19027" target="_blank" rel="noopener">arXiv <span class="ext-arrow" aria-hidden="true">↗</span></a>
+            <a class="pbadge pbadge-link" href="https://github.com/AbnerAI/MedFM-Robust" target="_blank" rel="noopener">GitHub <span class="ext-arrow" aria-hidden="true">↗</span></a>
+            <button type="button" class="pbadge" data-bib-toggle="bib-medfm" aria-expanded="false">BibTeX</button>
+          </div>
+          <div class="bibtex-box mono" id="bib-medfm" hidden>
+            <button type="button" class="bibtex-copy mono" data-copy-target="bib-medfm-code">Copy</button>
+            <pre id="bib-medfm-code">@inproceedings{cui2026medfmrobust,
+  title     = {MedFM-Robust: Benchmarking Robustness of Medical Foundation Models},
+  author    = {Cui, Xiangxiang and Wang, Yifang and Hu, Lijie and Huang, Tianjin and Yin, Lu},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention (MICCAI)},
+  publisher = {Springer Nature Switzerland},
+  doi       = {10.1007/978-3-032-38470-6_18},
+  year      = {2026}
+}</pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. SAIF -->
+      <article class="pub-card reveal" data-cats="medical">
+        <div class="pub-left">
+          <span class="pub-year mono">2026</span>
+        </div>
+        <div>
+          <div class="pub-title">
+            <a class="pub-title-link" href="https://arxiv.org/abs/2603.13533" target="_blank" rel="noopener">SAIF: A Stability-Aware Inference Framework for Medical Image Segmentation with Segment Anything Model<span class="ext-arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="pub-authors">Ke Wu, Shiqi Chen, Yiheng Zhong, Hengxian Lin, Yingxue Su, <span class="me">Yifang Wang</span>, Junhao Jin, Guangyu Ren</div>
+          <div class="pub-venue">IEEE BIBM 2026 — International Conference on Bioinformatics and Biomedicine</div>
+          <div class="pub-actions">
+            <span class="pbadge pbadge-status">Accepted</span>
+            <a class="pbadge pbadge-link is-arxiv" href="https://arxiv.org/abs/2603.13533" target="_blank" rel="noopener">arXiv <span class="ext-arrow" aria-hidden="true">↗</span></a>
+            <button type="button" class="pbadge" data-bib-toggle="bib-saif" aria-expanded="false">BibTeX</button>
+          </div>
+          <div class="bibtex-box mono" id="bib-saif" hidden>
+            <button type="button" class="bibtex-copy mono" data-copy-target="bib-saif-code">Copy</button>
+            <pre id="bib-saif-code">@inproceedings{wu2026saif,
+  title     = {SAIF: A Stability-Aware Inference Framework for Medical Image Segmentation with Segment Anything Model},
+  author    = {Wu, Ke and Chen, Shiqi and Zhong, Yiheng and Lin, Hengxian and Su, Yingxue and Wang, Yifang and Jin, Junhao and Ren, Guangyu},
+  booktitle = {IEEE International Conference on Bioinformatics and Biomedicine (BIBM)},
+  eprint    = {2603.13533},
+  archivePrefix = {arXiv},
+  year      = {2026}
+}</pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. AuraLLM / SignMST-C -->
+      <article class="pub-card reveal" data-cats="multimodal">
+        <div class="pub-left">
+          <span class="pub-year mono">2026</span>
+        </div>
+        <div>
+          <div class="pub-title">
+            <a class="pub-title-link" href="https://arxiv.org/abs/2501.00765" target="_blank" rel="noopener">Beyond Words: AuraLLM and SignMST-C for Sign Language Production and Bidirectional Accessibility<span class="ext-arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="pub-authors">Yulong Li, Yuxuan Zhang, Feilong Tang, Ming Hu, Zhixiang Lu, Haochen Xue, Jianghao Wu, Mian Zhou, Kang Dang, Chong Li, <span class="me">Yifang Wang</span>, Imran Razzak, Jionglong Su</div>
+          <div class="pub-venue">KDD 2026 — Datasets and Benchmarks Track Poster</div>
+          <div class="pub-actions">
+            <span class="pbadge pbadge-status">Accepted</span>
+            <a class="pbadge pbadge-link is-arxiv" href="https://arxiv.org/abs/2501.00765" target="_blank" rel="noopener">arXiv <span class="ext-arrow" aria-hidden="true">↗</span></a>
+            <button type="button" class="pbadge" data-bib-toggle="bib-aura" aria-expanded="false">BibTeX</button>
+          </div>
+          <div class="bibtex-box mono" id="bib-aura" hidden>
+            <button type="button" class="bibtex-copy mono" data-copy-target="bib-aura-code">Copy</button>
+            <pre id="bib-aura-code">@inproceedings{li2026beyondwords,
+  title     = {Beyond Words: AuraLLM and SignMST-C for Sign Language Production and Bidirectional Accessibility},
+  author    = {Li, Yulong and Zhang, Yuxuan and Tang, Feilong and Hu, Ming and Lu, Zhixiang and Xue, Haochen and Wu, Jianghao and Zhou, Mian and Dang, Kang and Li, Chong and Wang, Yifang and Razzak, Imran and Su, Jionglong},
+  booktitle = {ACM SIGKDD Conference on Knowledge Discovery and Data Mining (Datasets and Benchmarks Track)},
+  eprint    = {2501.00765},
+  archivePrefix = {arXiv},
+  year      = {2026}
+}</pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. MICCAI 2025 Ophthalmic -->
+      <article class="pub-card reveal" data-cats="medical multimodal">
+        <div class="pub-left">
+          <span class="pub-year mono">2025</span>
+          <span class="pub-role-badge mono">Co-1st</span>
+        </div>
+        <div>
+          <div class="pub-title">
+            <a class="pub-title-link" href="https://link.springer.com/chapter/10.1007/978-3-032-04984-1_43" target="_blank" rel="noopener">Robust Multimodal Learning for Ophthalmic Disease Grading via Disentangled Representation<span class="ext-arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="pub-authors"><span class="me">Yifang Wang</span>, Xinkun Wang, Senwei Liang, Feilong Tang, Chengzhi Liu, Ming Hu, Chao Hu, Junjun He, Zongyuan Ge, Imran Razzak</div>
+          <div class="pub-venue">MICCAI 2025 — Medical Image Computing and Computer Assisted Intervention (Springer LNCS)</div>
+          <div class="pub-actions">
+            <span class="pbadge pbadge-status">Published</span>
+            <a class="pbadge pbadge-link is-springer" href="https://link.springer.com/chapter/10.1007/978-3-032-04984-1_43" target="_blank" rel="noopener">Springer Nature <span class="ext-arrow" aria-hidden="true">↗</span></a>
+            <a class="pbadge pbadge-link is-arxiv" href="https://arxiv.org/abs/2503.05319" target="_blank" rel="noopener">arXiv <span class="ext-arrow" aria-hidden="true">↗</span></a>
+            <button type="button" class="pbadge" data-bib-toggle="bib-ophthalmic" aria-expanded="false">BibTeX</button>
+          </div>
+          <div class="bibtex-box mono" id="bib-ophthalmic" hidden>
+            <button type="button" class="bibtex-copy mono" data-copy-target="bib-ophthalmic-code">Copy</button>
+            <pre id="bib-ophthalmic-code">@inproceedings{wang2025ophthalmic,
+  title     = {Robust Multimodal Learning for Ophthalmic Disease Grading via Disentangled Representation},
+  author    = {Wang, Yifang and Wang, Xinkun and Liang, Senwei and Tang, Feilong and Liu, Chengzhi and Hu, Ming and Hu, Chao and He, Junjun and Ge, Zongyuan and Razzak, Imran},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention (MICCAI)},
+  publisher = {Springer Nature Switzerland},
+  doi       = {10.1007/978-3-032-04984-1_43},
+  year      = {2025}
+}</pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. HBLSIR -->
+      <article class="pub-card reveal" data-cats="dynamics">
+        <div class="pub-left">
+          <span class="pub-year mono">2025</span>
+          <span class="pub-role-badge mono">2nd Author</span>
+        </div>
+        <div>
+          <div class="pub-title">
+            <a class="pub-title-link" href="https://link.springer.com/chapter/10.1007/978-981-96-9986-5_30" target="_blank" rel="noopener">HBLSIR: Information Diffusion Modeling on Inherent Public Opinion Structure, Multidimensional Emotion and Dynamic Susceptibility<span class="ext-arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="pub-authors">Simin Lai, Senwei Liang, <span class="me">Yifang Wang</span>, Qingxia Li, Jionglong Su</div>
+          <div class="pub-venue">ICIC 2025 — International Conference on Intelligent Computing (Springer LNCS)</div>
+          <div class="pub-actions">
+            <span class="pbadge pbadge-status">Published</span>
+            <a class="pbadge pbadge-link is-springer" href="https://link.springer.com/chapter/10.1007/978-981-96-9986-5_30" target="_blank" rel="noopener">Springer Nature <span class="ext-arrow" aria-hidden="true">↗</span></a>
+            <button type="button" class="pbadge" data-bib-toggle="bib-hblsir" aria-expanded="false">BibTeX</button>
+          </div>
+          <div class="bibtex-box mono" id="bib-hblsir" hidden>
+            <button type="button" class="bibtex-copy mono" data-copy-target="bib-hblsir-code">Copy</button>
+            <pre id="bib-hblsir-code">@inproceedings{lai2025hblsir,
+  title     = {HBLSIR: Information Diffusion Modeling on Inherent Public Opinion Structure, Multidimensional Emotion and Dynamic Susceptibility},
+  author    = {Lai, Simin and Liang, Senwei and Wang, Yifang and Li, Qingxia and Su, Jionglong},
+  booktitle = {International Conference on Intelligent Computing (ICIC)},
+  publisher = {Springer Nature Singapore},
+  doi       = {10.1007/978-981-96-9986-5_30},
+  year      = {2025}
+}</pre>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 04 RESEARCH EXPERIENCE ═══════════════ -->
+<section class="section alt" id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-title-group">
+        <span class="sec-idx mono">04</span>
+        <h2 class="serif">Research Experience</h2>
+      </div>
+      <p class="sec-note mono">Academic projects &amp; collaborations</p>
+    </div>
+
+    <div class="exp-timeline">
+      <article class="exp-card reveal">
+        <div class="exp-card-head">
+          <h3><a class="exp-title-link" href="https://link.springer.com/chapter/10.1007/978-981-92-3450-9_22" target="_blank" rel="noopener">DPFT: Decomposed Probabilistic Forecasting with Transformers<span class="ext-arrow" aria-hidden="true">↗</span></a></h3>
+          <span class="exp-period mono">Dec 2025 — Present</span>
+        </div>
+        <div class="exp-meta">First Author</div>
+        <ul class="exp-bullets">
           <li>Proposed DPFT, a decomposed probabilistic forecasting framework integrating seasonal decomposition with a heteroscedastic Gaussian head and MC Dropout for aleatoric/epistemic uncertainty separation.</li>
           <li>Demonstrated consistent point-forecast accuracy and substantially improved calibration over deterministic baselines on ETTh1 and ETTh2 benchmarks.</li>
         </ul>
-      </div>
+      </article>
 
-      <div class="exp-item">
-        <div class="exp-paper-title">SAIF: A Stability-Aware Inference Framework for Medical Image Segmentation with Segment Anything Model</div>
-        <div class="exp-header">
-          <span class="exp-meta">Research Assistant, Co-author &nbsp;·&nbsp; UCL, XJTLU</span>
-          <span class="exp-date">May 2026 – Aug 2026</span>
+      <article class="exp-card reveal">
+        <div class="exp-card-head">
+          <h3><a class="exp-title-link" href="https://arxiv.org/abs/2603.13533" target="_blank" rel="noopener">SAIF: Stability-Aware Inference for SAM Medical Segmentation<span class="ext-arrow" aria-hidden="true">↗</span></a></h3>
+          <span class="exp-period mono">May 2026 — Aug 2026</span>
         </div>
-        <ul class="exp-list">
-          <li>Co-authored a training-free, plug-and-play inference framework that improves the robustness of SAM-based medical image segmentation without retraining.</li>
+        <div class="exp-meta">Research Assistant, Co-author · UCL &amp; XJTLU</div>
+        <ul class="exp-bullets">
+          <li>Co-authored a training-free, plug-and-play inference framework improving the robustness of SAM-based medical image segmentation without retraining.</li>
           <li>Developed stability-consistency scoring to model prompt and threshold uncertainty, filter unstable candidates, and perform stability-weighted fusion.</li>
-          <li>Evaluated SAIF on four medical segmentation datasets, achieving average gains of 4–8% in mDice and 5–9% in mIoU.</li>
+          <li>Evaluated across four medical segmentation datasets, achieving average gains of 4–8% in mDice and 5–9% in mIoU.</li>
         </ul>
-      </div>
+      </article>
 
-      <div class="exp-item">
-        <div class="exp-paper-title">MedFM-Robust: Benchmarking Robustness of Medical Foundation Models</div>
-        <div class="exp-header">
-          <span class="exp-meta">Research Assistant, Second Author</span>
-          <span class="exp-date">Dec 2025 – Mar 2026</span>
+      <article class="exp-card reveal">
+        <div class="exp-card-head">
+          <h3><a class="exp-title-link" href="https://link.springer.com/chapter/10.1007/978-3-032-38470-6_18" target="_blank" rel="noopener">MedFM-Robust: Benchmarking Robustness of Medical Foundation Models<span class="ext-arrow" aria-hidden="true">↗</span></a></h3>
+          <span class="exp-period mono">Dec 2025 — Mar 2026</span>
         </div>
-        <ul class="exp-list">
-          <li>Designed a robustness benchmark with 40 perturbation types across 8 imaging modalities for medical foundation models.</li>
-          <li>Evaluated 5 vision-language models (LLaVA-Med, MedGemma, Gemini-2.5-flash, GPT-4o-mini) and 2 segmentation models (MedSAM, SAM-Med2D) under 5 fine-tuning strategies.</li>
-          <li>Revealed that LoRA exhibits nearly 2× the performance degradation of full fine-tuning; medical-specific corruptions dominate segmentation failure.</li>
+        <div class="exp-meta">Research Assistant, Second Author</div>
+        <ul class="exp-bullets">
+          <li>Designed a robustness benchmark covering 40 perturbation types across 8 imaging modalities for medical foundation models.</li>
+          <li>Evaluated 5 vision-language models (LLaVA-Med, MedGemma, Gemini-2.5-flash, GPT-4o-mini) and 2 segmentation models (MedSAM, SAM-Med2D) across 5 fine-tuning strategies.</li>
+          <li>Revealed that LoRA exhibits nearly 2× the performance degradation of full fine-tuning, while medical-specific corruptions dominate segmentation failure.</li>
         </ul>
-      </div>
+      </article>
 
-      <div class="exp-item">
-        <div class="exp-paper-title">Robust Multimodal Learning for Ophthalmic Disease Grading via Disentangled Representation</div>
-        <div class="exp-header">
-          <span class="exp-meta">Co-first Author, Research Intern &nbsp;·&nbsp; MBZUAI</span>
-          <span class="exp-date">Dec 2024 – Mar 2025</span>
+      <article class="exp-card reveal">
+        <div class="exp-card-head">
+          <h3><a class="exp-title-link" href="https://link.springer.com/chapter/10.1007/978-981-96-9986-5_30" target="_blank" rel="noopener">HBLSIR: Hierarchical Bayesian Information Diffusion Modeling<span class="ext-arrow" aria-hidden="true">↗</span></a></h3>
+          <span class="exp-period mono">Mar 2025 — May 2025</span>
         </div>
-        <ul class="exp-list">
-          <li>Designed EPRL and DiLR modules for enhanced feature selection and modality disentanglement; integrated self-distillation for robustness under incomplete modality conditions.</li>
-          <li>Achieved state-of-the-art accuracy, AUC, and F1 on ophthalmic disease datasets with incomplete modalities.</li>
-        </ul>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-paper-title">Beyond Words: AuraLLM and SignMST-C for Sign Language Production and Bidirectional Accessibility</div>
-        <div class="exp-header">
-          <span class="exp-meta">Co-author &nbsp;·&nbsp; XJTLU, MBZUAI, Monash University</span>
-          <span class="exp-date">Sep 2024 – Dec 2024</span>
-        </div>
-        <ul class="exp-list">
-          <li>Contributed to AuraLLM and SignMST-C; assisted in building CNText2Sign and CNSign datasets with gloss mappings and video annotations.</li>
-          <li>Implemented LoRA fine-tuning and RAG retrieval; achieved state-of-the-art BLEU-4 scores on sign language translation benchmarks.</li>
-        </ul>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-paper-title">HBLSIR: Information Diffusion Modeling on Inherent Public Opinion Structure, Multidimensional Emotion and Dynamic Susceptibility</div>
-        <div class="exp-header">
-          <span class="exp-meta">Second Author &nbsp;·&nbsp; XJTLU, Fisk University</span>
-          <span class="exp-date">Mar 2025 – May 2025</span>
-        </div>
-        <ul class="exp-list">
+        <div class="exp-meta">Second Author · XJTLU &amp; Fisk University</div>
+        <ul class="exp-bullets">
           <li>Co-developed the HBLSIR framework for modeling information diffusion via hierarchical Bayesian SIR processes with 11-class emotion-aware propagation.</li>
-          <li>Evaluated on the VISTA dataset; outperformed traditional SIR models in both cumulative and daily propagation simulation.</li>
+          <li>Evaluated on the VISTA dataset, outperforming traditional SIR baselines in both cumulative and daily propagation simulation.</li>
+        </ul>
+      </article>
+
+      <article class="exp-card reveal">
+        <div class="exp-card-head">
+          <h3><a class="exp-title-link" href="https://link.springer.com/chapter/10.1007/978-3-032-04984-1_43" target="_blank" rel="noopener">Robust Multimodal Learning for Ophthalmic Disease Grading<span class="ext-arrow" aria-hidden="true">↗</span></a></h3>
+          <span class="exp-period mono">Dec 2024 — Mar 2025</span>
+        </div>
+        <div class="exp-meta">Co-first Author, Research Intern · MBZUAI</div>
+        <ul class="exp-bullets">
+          <li>Designed EPRL and DiLR modules for enhanced feature selection and modality disentanglement; integrated self-distillation for robustness under incomplete modality conditions.</li>
+          <li>Achieved state-of-the-art accuracy, AUC, and F1 on ophthalmic disease datasets with missing modalities.</li>
+        </ul>
+      </article>
+
+      <article class="exp-card reveal">
+        <div class="exp-card-head">
+          <h3><a class="exp-title-link" href="https://arxiv.org/abs/2501.00765" target="_blank" rel="noopener">Beyond Words: AuraLLM and SignMST-C for Sign Language Production<span class="ext-arrow" aria-hidden="true">↗</span></a></h3>
+          <span class="exp-period mono">Sep 2024 — Dec 2024</span>
+        </div>
+        <div class="exp-meta">Co-author · XJTLU, MBZUAI &amp; Monash University</div>
+        <ul class="exp-bullets">
+          <li>Contributed to AuraLLM and SignMST-C, and assisted in constructing CNText2Sign and CNSign datasets with gloss mappings and video annotations.</li>
+          <li>Implemented LoRA fine-tuning and RAG retrieval, achieving state-of-the-art BLEU-4 scores on sign language translation benchmarks.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 05 EDUCATION ═══════════════ -->
+<section class="section" id="education">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-title-group">
+        <span class="sec-idx mono">05</span>
+        <h2 class="serif">Education</h2>
+      </div>
+    </div>
+
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-period mono">Sep 2025 — Sep 2026</div>
+        <h3 class="serif">University College London (UCL)</h3>
+        <div class="edu-degree">MSc in Scientific and Data Intensive Computing · London, United Kingdom</div>
+        <span class="edu-note">Graduated with Distinction</span>
+      </div>
+
+      <div class="edu-card reveal">
+        <div class="edu-period mono">Sep 2020 — Jul 2025</div>
+        <h3 class="serif">Xi'an Jiaotong-Liverpool University (XJTLU)</h3>
+        <div class="edu-degree">BSc in Data Science and Big Data Technology · Suzhou, China</div>
+        <span class="edu-note">University Academic Achievement Award (Top 10%), 2023/2024</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 06 HONORS & SKILLS ═══════════════ -->
+<section class="section alt" id="honors">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-title-group">
+        <span class="sec-idx mono">06</span>
+        <h2 class="serif">Honors &amp; Technical Profile</h2>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel reveal">
+        <div class="panel-title mono">Awards &amp; Honors</div>
+        <ul class="award-list">
+          <li>
+            <div>
+              <div class="award-title">MSc with Distinction</div>
+              <div class="award-sub">University College London (UCL)</div>
+            </div>
+            <span class="award-year mono">2026</span>
+          </li>
+          <li>
+            <div>
+              <div class="award-title">XJTLU Graduation Poster Exhibition</div>
+              <div class="award-sub">University-level First Prize</div>
+            </div>
+            <span class="award-year mono">Jul 2025</span>
+          </li>
+          <li>
+            <div>
+              <div class="award-title">National University Students Competition of Intelligent Vehicles</div>
+              <div class="award-sub">National Second Prize</div>
+            </div>
+            <span class="award-year mono">2024</span>
+          </li>
+          <li>
+            <div>
+              <div class="award-title">University Academic Achievement Award</div>
+              <div class="award-sub">Top 10% · Xi'an Jiaotong-Liverpool University</div>
+            </div>
+            <span class="award-year mono">2023 / 2024</span>
+          </li>
         </ul>
       </div>
 
-    </section>
-
-    <!-- Awards -->
-    <section id="awards">
-      <div class="section-title">Awards &amp; Honors</div>
-
-      <div class="award-item">
-        <span class="award-name">🥇 XJTLU Graduation Poster Exhibition — University-level First Prize</span>
-        <span class="award-year">Jul 2025</span>
+      <div class="panel reveal">
+        <div class="panel-title mono">Technical Stack</div>
+        <div class="skill-group">
+          <div class="skill-group-label mono">Programming &amp; Frameworks</div>
+          <div class="skill-pills">
+            <span>Python</span>
+            <span>C++</span>
+            <span>PyTorch</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label mono">Research Methodology</div>
+          <div class="skill-pills">
+            <span>Representation Learning</span>
+            <span>Multimodal Learning</span>
+            <span>Bayesian Modeling</span>
+            <span>Generative Modeling</span>
+            <span>Semi-supervised Learning</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label mono">Robotics &amp; Perception</div>
+          <div class="skill-pills">
+            <span>ROS</span>
+            <span>SLAM</span>
+            <span>LiDAR / IMU / RGB-D Fusion</span>
+          </div>
+        </div>
       </div>
-      <div class="award-item">
-        <span class="award-name">🥈 National University Students Competition of Intelligent Vehicles — National Second Prize</span>
-        <span class="award-year">2024</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 07 CONTACT ═══════════════ -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <div>
+        <span class="sec-idx mono">07 · CONTACT</span>
+        <h2 class="serif">Open to Research Collaboration</h2>
+        <p>Feel free to reach out regarding Large Language Models, Embodied AI, Computer Vision, or multimodal research collaborations.</p>
       </div>
-      <div class="award-item">
-        <span class="award-name">🏅 University Academic Achievement Award (Top 10%)</span>
-        <span class="award-year">2023/2024</span>
+      <div class="contact-links">
+        <button type="button" class="clink" id="copyEmailBtn" data-email="ylfanwa@163.com" title="Click to copy email">
+          <span class="clabel mono">Email (Click to Copy)</span>
+          <span class="cval">ylfanwa@163.com</span>
+        </button>
+        <a class="clink" href="https://ylf9653.top/" target="_blank" rel="noopener">
+          <span class="clabel mono">Research Notes</span>
+          <span>ylf9653.top ↗</span>
+        </a>
+        <a class="clink" href="https://scholar.google.com/citations?user=UYn5fBUAAAAJ&amp;hl=en" target="_blank" rel="noopener">
+          <span class="clabel mono">Publications</span>
+          <span>Google Scholar ↗</span>
+        </a>
+        <a class="clink" href="https://orcid.org/0009-0009-4602-5127" target="_blank" rel="noopener">
+          <span class="clabel mono">Identifier</span>
+          <span>ORCID ↗</span>
+        </a>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <!-- Skills -->
-    <section id="skills">
-      <div class="section-title">Skills</div>
-      <div class="skill-row"><span class="skill-label">Programming:</span>&nbsp; Python, C++, PyTorch</div>
-      <div class="skill-row"><span class="skill-label">Research:</span>&nbsp; Representation &amp; Multi-modal Learning · Bayesian &amp; Generative Modeling · Semi-supervised Learning</div>
-      <div class="skill-row"><span class="skill-label">Robotics:</span>&nbsp; ROS, SLAM, LiDAR/IMU/RGB-D sensor fusion</div>
-    </section>
+</main>
 
-  </main>
-</div>
-
-<footer style="text-align:center; padding: 24px; font-size: 0.8rem; color: #aaa; border-top: 1px solid #eee;">
-  © 2025 Yifang Wang &nbsp;·&nbsp; Last updated March 2026
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="mono">© 2026 Yifang Wang</span>
+    <span class="mono">Last updated Dec 2026</span>
+  </div>
 </footer>
 
+<a href="#top" class="totop" id="totop" aria-label="Back to top">↑</a>
+
+<script>
+(function () {
+  "use strict";
+
+  const THEMES = ["forest", "crimson", "obsidian", "glacier"];
+  const STORAGE_KEY = "yifang-homepage-theme";
+
+  /* ── 1. Theme Palette Switcher (4 curated palettes, URL override + persistence) ── */
+  const root = document.documentElement;
+  const paletteBtns = Array.from(document.querySelectorAll(".palette-btn"));
+
+  function applyTheme(theme, persist) {
+    const chosen = THEMES.includes(theme) ? theme : "forest";
+    root.setAttribute("data-theme", chosen);
+    paletteBtns.forEach((btn) => {
+      const active = btn.dataset.themeChoice === chosen;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-checked", active ? "true" : "false");
+    });
+    if (persist) {
+      try {
+        localStorage.setItem(STORAGE_KEY, chosen);
+      } catch (_) {}
+    }
+    drawHeroField();
+  }
+
+  const urlTheme = new URLSearchParams(window.location.search).get("theme");
+  let initialTheme = "forest";
+  if (urlTheme && THEMES.includes(urlTheme)) {
+    initialTheme = urlTheme;
+  } else {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved && THEMES.includes(saved)) initialTheme = saved;
+    } catch (_) {}
+  }
+
+  paletteBtns.forEach((btn) => {
+    btn.addEventListener("click", () => applyTheme(btn.dataset.themeChoice, true));
+  });
+
+  /* ── 2. Subtle Editorial Contour Canvas (Hero background, theme-aware) ── */
+  const canvas = document.getElementById("heroCanvas");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let phase = 0;
+
+  function drawHeroField() {
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.floor(rect.width));
+    const h = Math.max(1, Math.floor(rect.height));
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    const style = getComputedStyle(root);
+    const strokeMain = style.getPropertyValue("--canvas-stroke").trim() || "rgba(31,94,75,0.12)";
+    const strokeAccent = style.getPropertyValue("--canvas-accent").trim() || "rgba(196,93,62,0.16)";
+
+    // Quiet architectural grid dots
+    ctx.fillStyle = strokeMain;
+    const step = 44;
+    for (let x = 22; x < w; x += step) {
+      for (let y = 22; y < h; y += step) {
+        ctx.fillRect(x, y, 1.4, 1.4);
+      }
+    }
+
+    // Gentle topographic contour curves sweeping across the right half
+    const lines = 7;
+    for (let i = 0; i < lines; i++) {
+      ctx.beginPath();
+      ctx.strokeStyle = i % 3 === 0 ? strokeAccent : strokeMain;
+      ctx.lineWidth = i % 3 === 0 ? 1.25 : 1;
+      const baseY = h * (0.18 + i * 0.115);
+      for (let x = 0; x <= w; x += 24) {
+        const y =
+          baseY +
+          Math.sin(x * 0.0042 + i * 0.75 + phase) * 20 +
+          Math.cos(x * 0.0021 - i * 0.5 + phase * 0.6) * 12;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+  }
+
+  applyTheme(initialTheme, false);
+
+  if (!reducedMotion && canvas) {
+    let rafId = null;
+    const tick = () => {
+      phase += 0.0035;
+      drawHeroField();
+      rafId = requestAnimationFrame(tick);
+    };
+    const heroObs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          if (!rafId) rafId = requestAnimationFrame(tick);
+        } else if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      },
+      { threshold: 0.05 }
+    );
+    heroObs.observe(canvas);
+  }
+  window.addEventListener("resize", drawHeroField);
+
+  /* ── 3. Mobile Nav, Scroll Progress, Active Section & Back-to-Top ── */
+  const nav = document.getElementById("nav");
+  const navToggle = document.getElementById("navToggle");
+  const navLinks = document.getElementById("navLinks");
+  const progressBar = document.getElementById("progressBar");
+  const totop = document.getElementById("totop");
+  const navAnchors = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
+  const sections = navAnchors
+    .map((a) => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+
+  if (navToggle && navLinks) {
+    navToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    navAnchors.forEach((a) =>
+      a.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+      })
+    );
+  }
+
+  function onScroll() {
+    const y = window.scrollY;
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar && docH > 0) {
+      progressBar.style.width = `${Math.min(100, Math.max(0, (y / docH) * 100))}%`;
+    }
+    if (nav) nav.classList.toggle("scrolled", y > 16);
+    if (totop) totop.classList.toggle("show", y > 480);
+
+    let current = sections[0]?.id || "";
+    for (const sec of sections) {
+      if (sec.getBoundingClientRect().top <= 130) current = sec.id;
+    }
+    navAnchors.forEach((a) => {
+      a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ── 4. Progressive Scroll Reveal (above/near-fold immediately visible) ── */
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reducedMotion) {
+    document.documentElement.classList.add("js-reveal");
+    const vh = window.innerHeight || 900;
+    const revObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            revObs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.02, rootMargin: "0px 0px 140px 0px" }
+    );
+    reveals.forEach((el) => {
+      if (el.getBoundingClientRect().top < vh + 120) {
+        el.classList.add("in");
+      } else {
+        revObs.observe(el);
+      }
+    });
+  }
+
+  /* ── 5. Publication Topic Filters ── */
+  const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+  const pubCards = Array.from(document.querySelectorAll(".pub-card"));
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.filter;
+      filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      pubCards.forEach((card) => {
+        const cats = (card.dataset.cats || "").split(/\s+/);
+        card.hidden = key !== "all" && !cats.includes(key);
+      });
+    });
+  });
+
+  /* ── 6. BibTeX Expand & Copy ── */
+  document.querySelectorAll("[data-bib-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const box = document.getElementById(btn.dataset.bibToggle);
+      if (!box) return;
+      const open = box.hidden;
+      box.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+
+  document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const el = document.getElementById(btn.dataset.copyTarget);
+      if (!el) return;
+      const text = el.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = btn.textContent;
+        btn.textContent = "Copied ✓";
+        setTimeout(() => (btn.textContent = orig), 1600);
+      } catch (_) {}
+    });
+  });
+
+  /* ── 7. Copy Email Action ── */
+  const copyEmailBtn = document.getElementById("copyEmailBtn");
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", async () => {
+      const email = copyEmailBtn.dataset.email;
+      const valEl = copyEmailBtn.querySelector(".cval");
+      try {
+        await navigator.clipboard.writeText(email);
+        if (valEl) {
+          valEl.textContent = "Copied to clipboard ✓";
+          setTimeout(() => (valEl.textContent = email), 1800);
+        }
+      } catch (_) {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  }
+})();
+
+</script>
 </body>
 </html>
